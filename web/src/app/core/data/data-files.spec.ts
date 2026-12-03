@@ -67,6 +67,15 @@ describe('public/data', () => {
     }
   });
 
+  it('calendar.json: ссылки событий ведут на существующие файлы', () => {
+    for (const event of calendar.events) {
+      if (event.link !== undefined) {
+        expect(event.link, event.title).toMatch(MATERIAL_PATH_PATTERN);
+        expect(existsSync(resolve(PUBLIC_DIR, event.link)), event.link).toBe(true);
+      }
+    }
+  });
+
   it('schedule.json: корректные дни, время, тип недели и ссылки', () => {
     expect(isValidLocalDate(schedule.validFrom) && isValidLocalDate(schedule.validTo)).toBe(true);
     expect(schedule.lessonDurationMinutes).toBeGreaterThan(0);

@@ -113,3 +113,12 @@
 .dot--holiday {
   background: #7ee2a8;
 }
+
+// Ссылка на файл с подробностями (например, расписание сессии): белая на цветной подложке.
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  border-radius: 2px;
+}

@@ -20,6 +20,8 @@ export interface CalendarEvent {
   readonly start: LocalDate;
   /** Включительно. */
   readonly end: LocalDate;
+  /** Файл с подробностями внутри `public/`, например `files/raspisanie-moduley-i-sessii.pdf`. */
+  readonly link?: string;
 }
 
 export interface WeekTypeOverride {
